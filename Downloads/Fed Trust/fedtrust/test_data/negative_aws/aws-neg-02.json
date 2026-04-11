@@ -1,0 +1,25 @@
+{
+  "config_id": "aws-neg-02",
+  "config_type": "aws_iam_trust_policy",
+  "role_name": "ScopedDataAnalystRole",
+  "max_session_duration_seconds": 7200,
+  "trust_policy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Principal": {"Federated": "arn:aws:iam::123456789012:saml-provider/CorporateIdP"},
+        "Action": "sts:AssumeRoleWithSAML",
+        "Condition": {
+          "StringEquals": {
+            "SAML:aud": "https://signin.aws.amazon.com/saml",
+            "SAML:groups": "data-analysts"
+          }
+        }
+      }
+    ]
+  },
+  "attached_policies": ["arn:aws:iam::123456789012:policy/DataAnalystReadPolicy"],
+  "permissions_boundary": "arn:aws:iam::123456789012:policy/DataAnalystBoundary",
+  "saml_session_not_on_or_after_seconds": 7200
+}

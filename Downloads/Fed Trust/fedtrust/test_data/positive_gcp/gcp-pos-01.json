@@ -1,0 +1,27 @@
+{
+  "config_id": "gcp-pos-01",
+  "config_type": "gcp_workload_identity",
+  "pool_id": "lab-pool",
+  "provider_id": "azure-provider",
+  "issuer_uri": "https://sts.windows.net/00000000-0000-0000-0000-000000000000/",
+  "allowed_audiences": [],
+  "attribute_mapping": {
+    "google.subject": "assertion.sub"
+  },
+  "attribute_condition": null,
+  "max_token_lifetime_seconds": 7200,
+  "require_proof_of_possession": false,
+  "service_account": {
+    "email": "federated-sa@example-project.iam.gserviceaccount.com",
+    "iam_bindings": [
+      {
+        "role": "roles/iam.workloadIdentityUser",
+        "members": ["principalSet://iam.googleapis.com/projects/615972777574/locations/global/workloadIdentityPools/lab-pool/*"]
+      }
+    ],
+    "project_level_bindings": [
+      {"role": "roles/editor", "scope": "project"}
+    ],
+    "key_files_present": false
+  }
+}

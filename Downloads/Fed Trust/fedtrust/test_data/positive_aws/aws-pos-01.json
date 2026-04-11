@@ -1,0 +1,19 @@
+{
+  "config_id": "aws-pos-01",
+  "config_type": "aws_iam_trust_policy",
+  "role_name": "MisconfiguredFederationRole",
+  "max_session_duration_seconds": 43200,
+  "trust_policy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Principal": "*",
+        "Action": "sts:AssumeRole"
+      }
+    ]
+  },
+  "attached_policies": ["arn:aws:iam::aws:policy/AdministratorAccess"],
+  "permissions_boundary": null,
+  "saml_session_not_on_or_after_seconds": 43200
+}

@@ -1,0 +1,19 @@
+{
+  "config_id": "aws-pos-04",
+  "config_type": "aws_iam_trust_policy",
+  "role_name": "RoleWithNotAction",
+  "max_session_duration_seconds": 21600,
+  "trust_policy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Principal": {"Federated": "arn:aws:iam::123456789012:saml-provider/MyIdP"},
+        "NotAction": "sts:AssumeRoleWithWebIdentity"
+      }
+    ]
+  },
+  "attached_policies": ["arn:aws:iam::aws:policy/ReadOnlyAccess"],
+  "permissions_boundary": null,
+  "saml_session_not_on_or_after_seconds": 28800
+}
