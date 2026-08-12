@@ -1,0 +1,24 @@
+{
+  "config_id": "aws-pos-03",
+  "config_type": "aws_iam_trust_policy",
+  "role_name": "FederatedRolePartial",
+  "max_session_duration_seconds": 28800,
+  "trust_policy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Principal": {"Federated": "arn:aws:iam::123456789012:saml-provider/MyIdP"},
+        "Action": "sts:AssumeRoleWithSAML",
+        "Condition": {
+          "StringEquals": {
+            "SAML:aud": "https://signin.aws.amazon.com/saml"
+          }
+        }
+      }
+    ]
+  },
+  "attached_policies": ["arn:aws:iam::aws:policy/AmazonS3FullAccess", "arn:aws:iam::aws:policy/IAMFullAccess"],
+  "permissions_boundary": null,
+  "saml_session_not_on_or_after_seconds": null
+}

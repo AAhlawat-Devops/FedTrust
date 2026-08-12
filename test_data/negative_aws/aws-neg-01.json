@@ -1,0 +1,26 @@
+{
+  "config_id": "aws-neg-01",
+  "config_type": "aws_iam_trust_policy",
+  "role_name": "HardenedFederatedRole",
+  "max_session_duration_seconds": 14400,
+  "trust_policy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Principal": {"Federated": "arn:aws:iam::123456789012:saml-provider/HardenedIdP"},
+        "Action": "sts:AssumeRoleWithSAML",
+        "Condition": {
+          "StringEquals": {
+            "SAML:aud": "https://signin.aws.amazon.com/saml",
+            "SAML:NameQualifier": "HardenedIdP",
+            "SAML:eduPersonAffiliation": "engineering-team"
+          }
+        }
+      }
+    ]
+  },
+  "attached_policies": ["arn:aws:iam::123456789012:policy/EngineeringScopedPolicy"],
+  "permissions_boundary": "arn:aws:iam::123456789012:policy/EngineeringPermissionsBoundary",
+  "saml_session_not_on_or_after_seconds": 14400
+}

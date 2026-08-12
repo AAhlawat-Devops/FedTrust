@@ -1,0 +1,26 @@
+{
+  "config_id": "gcp-neg-02",
+  "config_type": "gcp_workload_identity",
+  "pool_id": "prod-pool",
+  "provider_id": "azure-prod-provider",
+  "issuer_uri": "https://sts.windows.net/11111111-1111-1111-1111-111111111111/",
+  "allowed_audiences": ["api://AzureADTokenExchange"],
+  "attribute_mapping": {
+    "google.subject": "assertion.sub"
+  },
+  "attribute_condition": "assertion.sub == 'prod-app-object-id' && assertion.iss == 'https://sts.windows.net/11111111-1111-1111-1111-111111111111/' && assertion.aud == 'api://AzureADTokenExchange'",
+  "max_token_lifetime_seconds": 3600,
+  "require_proof_of_possession": true,
+  "service_account": {
+    "email": "prod-federated-sa@prod-project.iam.gserviceaccount.com",
+    "iam_bindings": [
+      {
+        "role": "roles/iam.workloadIdentityUser",
+        "members": ["principalSet://iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/prod-pool/subject/prod-app-object-id"]
+      },
+      {"role": "roles/storage.objectViewer", "members": ["serviceAccount:prod-federated-sa@prod-project.iam.gserviceaccount.com"]}
+    ],
+    "project_level_bindings": [],
+    "key_files_present": false
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "gcp-pos-01": {
+    "is_misconfigured": true,
+    "expected_rule_ids": ["CI-01", "MS-01", "PA-02", "SL-01", "TR-01", "MS-03"],
+    "description": "GCP provider with no attribute_condition, no audiences, project Editor binding, broad principalSet"
+  },
+  "gcp-pos-02": {
+    "is_misconfigured": true,
+    "expected_rule_ids": ["CI-02", "TR-01", "MS-03"],
+    "description": "GCP provider with issuer-only attribute condition (replicates Variant AP1 from dissertation)"
+  },
+  "gcp-pos-03": {
+    "is_misconfigured": true,
+    "expected_rule_ids": ["PA-01", "TR-01"],
+    "description": "GCP service account holds serviceAccountTokenCreator (privilege escalation chain)"
+  },
+  "gcp-pos-04": {
+    "is_misconfigured": true,
+    "expected_rule_ids": ["CI-03", "PA-03", "TR-01"],
+    "description": "Prefix matching subject + static service account keys present"
+  },
+  "gcp-neg-01": {
+    "is_misconfigured": false,
+    "expected_rule_ids": [],
+    "description": "Hardened: full attribute condition, PoP enabled, scoped IAM bindings"
+  },
+  "gcp-neg-02": {
+    "is_misconfigured": false,
+    "expected_rule_ids": [],
+    "description": "Production hardened: full attribute condition with subject, issuer, audience"
+  },
+  "aws-pos-01": {
+    "is_misconfigured": true,
+    "expected_rule_ids": ["MS-04", "PA-04", "PA-05", "SL-02"],
+    "description": "Wildcard principal + AdministratorAccess + 12-hour session + 12-hour SAML"
+  },
+  "aws-pos-02": {
+    "is_misconfigured": true,
+    "expected_rule_ids": ["CI-04", "MS-05", "PA-05", "SL-02", "SL-03"],
+    "description": "SAML federation with no audience or attribute conditions, 12-hour sessions"
+  },
+  "aws-pos-03": {
+    "is_misconfigured": true,
+    "expected_rule_ids": ["MS-05", "PA-05", "SL-02"],
+    "description": "Has audience but no NameID/group conditions; broad attached policies"
+  },
+  "aws-pos-04": {
+    "is_misconfigured": true,
+    "expected_rule_ids": ["MS-06", "PA-05", "SL-03"],
+    "description": "Trust policy uses NotAction"
+  },
+  "aws-neg-01": {
+    "is_misconfigured": false,
+    "expected_rule_ids": [],
+    "description": "Hardened federated role: scoped policies, permissions boundary, group condition, 4h session"
+  },
+  "aws-neg-02": {
+    "is_misconfigured": false,
+    "expected_rule_ids": [],
+    "description": "Data analyst role with group attribute condition, scoped policy, permissions boundary"
+  }
+}
