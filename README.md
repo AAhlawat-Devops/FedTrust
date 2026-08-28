@@ -1,4 +1,5 @@
 # FedTrust — Trust-Gap Detection for AWS-GCP Federated Identity
+Note - This project was primarily developed on my local machine. The github repo was created and updated later to share the final implementation for dissertation submission. The commit history does not reflect the full development process.
 
 A rule-based detection tool that analyses federated identity configurations
 (AWS IAM trust policies and GCP Workload Identity Federation provider
