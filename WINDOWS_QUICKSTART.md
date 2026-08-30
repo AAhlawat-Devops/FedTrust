@@ -92,24 +92,13 @@ You will see:
 - Per-configuration breakdown of what was detected vs expected
 - Detailed metrics
 
-## Step 7 — Launch the desktop GUI
-
-```
-python -m fedtrust gui
-```
-
-The window opens with four tabs: Analyse Configuration, Run Evaluation,
-Rule Library, and Live Editor. Run this from the fedtrust folder so the
-bundled test data is found automatically.
-
-## Step 8 — Run the unit tests
+## Step 7 — Run the unit tests
 
 ```
 python -m unittest discover tests
 ```
 
-You should see `Ran 60 tests` followed by `OK`, indicating all tests
-passed.
+You should see "OK" at the end indicating all tests passed.
 
 ## Troubleshooting
 
@@ -135,11 +124,6 @@ recording of:
 3. The output of analysing one negative config (e.g., gcp-neg-01) showing zero findings
 4. The output of the full evaluation showing precision/recall/F1
 5. The contents of `results/evaluation.json` (showing the confusion matrix)
-6. The unit test output showing 60 tests passed
-7. The GUI Analyse Configuration tab with gcp-pos-02 loaded (3 findings)
-8. The GUI Rule Library tab showing the 19-rule catalogue
-9. The GUI Live Editor before and after tightening `attribute_condition`,
-   showing the Critical CI-02 finding disappear
-10. The GUI Run Evaluation dashboard showing 0.903 / 0.966 / 0.933
+6. The unit test output showing 12 tests passed
 
-These captures form the empirical evidence section of your video.
+These six captures form the empirical evidence section of your video.

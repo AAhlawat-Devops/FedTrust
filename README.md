@@ -57,18 +57,6 @@ python -m fedtrust list-rules
 python -m fedtrust evaluate test_data/ ground_truth/labels.json -o results/evaluation.json
 ```
 
-### Launch the desktop GUI
-
-```bash
-python -m fedtrust gui
-```
-
-The GUI is a presentation layer over the same engine, registry, and
-evaluation harness used by the CLI. It provides four tabs: Analyse
-Configuration, Run Evaluation, Rule Library, and Live Editor. Launch it
-from the project root so the bundled `test_data/` and
-`ground_truth/labels.json` can be located automatically.
-
 ## Architecture
 
 The tool follows a deterministic rule-based design:
@@ -81,7 +69,6 @@ src/fedtrust/
 ├── registry.py        Rule registry and registration decorator
 ├── engine.py          Analysis engine that runs rules against configurations
 ├── evaluation.py      Evaluation harness with precision/recall/F1 computation
-├── gui.py             Tkinter desktop interface over the engine and harness
 └── rules/
     ├── __init__.py    Imports trigger rule registration
     ├── gcp_rules.py   GCP Workload Identity rules (10 rules)
